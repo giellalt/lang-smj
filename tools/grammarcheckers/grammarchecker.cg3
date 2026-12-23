@@ -5565,6 +5565,10 @@ ADD:msyn-numphrase-sgela (&msyn-numphrase-sgela) TARGET (Pron Dem Pl) - (Sg Nom)
 
 ADDRELATION ($3 LEFT) (N &msyn-numphrase-sgela) OR NUMUNIT + &msyn-numphrase-sgela TO (*-1 (Dem &msyn-numphrase-sgela) BARRIER NOT-NPMOD OR VFIN);
 
+ADDRELATION ($2 LEFT) ("moadda" Indef &msyn-numphrase-sgela) OR (Num &msyn-numphrase-sgela) TO (-1 (Dem &msyn-numphrase-sgela));
+
+ADDRELATION ($2 RIGHT) ("moadda" Indef &msyn-numphrase-sgela) OR (Num &msyn-numphrase-sgela) TO (1 (N &msyn-numphrase-sgela));
+
     # correct demonstratives that get associated with wrong noun (to get a longer blue line)
 ADDRELATION ($3 LEFT) (N &msyn-numphrase-sgela) OR NUMUNIT + &msyn-numphrase-sgela TO (*-1 (Dem Sg Par) - &msyn-numphrase-sgela BARRIER NOT-NPMOD  OR VFIN LINK NOT 0 &msyn-numphrase-sgela);
 	
