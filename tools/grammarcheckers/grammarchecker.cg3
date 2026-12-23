@@ -5527,6 +5527,8 @@ ADDRELATION ($4 RIGHT) (N &msyn-numphrase-sgela) OR NUMUNIT + &msyn-numphrase-sg
 
 	# relation from noun to the numeral/moadda
 ADDRELATION ($2 LEFT) (N &msyn-numphrase-sgela) OR NUMUNIT + &msyn-numphrase-sgela TO (*-1 (Num &msyn-numphrase-sgela) OR ("moadda" Indef &msyn-numphrase-sgela) BARRIER (N &msyn-numphrase-sgela) OR VFIN) ;
+
+ADDRELATION ($2 LEFT) (N &msyn-numphrase-sgela) OR NUMUNIT + &msyn-numphrase-sgela TO (*-1 CC OR COMMA BARRIER VFIN LINK *-1 (Num &msyn-numphrase-sgela) OR ("moadda" Indef &msyn-numphrase-sgela) BARRIER VFIN);
 	#Previous last BARRIER was "BARRIER NOT-Attr - PrfPrc"
 	
 	# correct numerals that get associated with wrong nouns (to get a longer blue line)
@@ -5538,6 +5540,8 @@ ADDRELATION ($2 RIGHT) (Num &msyn-numphrase-sgela) OR ("moadda" Indef &msyn-nump
 # coordinated numerals to the left of the main erroneous numeral with a correct noun
 
 ADDRELATION ($3 LEFT) (Num &msyn-numphrase-sgela) OR ("moadda" Indef &msyn-numphrase-sgela) (*1 (N Sg Ela) - &msyn-numphrase-sgela OR NUMUNIT + (Sg Ela) - &msyn-numphrase-sgela BARRIER NOT-NPMOD OR CC  OR VFIN LINK NOT 0 &msyn-numphrase-sgela) TO (-1 CC LINK -1 (Num &msyn-numphrase-sgela) OR ("moadda" Indef &msyn-numphrase-sgela));
+
+ADDRELATION ($2 RIGHT) (Num &msyn-numphrase-sgela) TO (1 CC LINK 1 (Num &msyn-numphrase-sgela));
 
 COPY:msyn-numphrase-sgela (Sg Par SUGGEST) EXCEPT (Sg Nom &msyn-numphrase-sgela) OR (v2 Sg Nom &msyn-numphrase-sgela) OR (Pl Nom &msyn-numphrase-sgela) OR (Pl Ela &msyn-numphrase-sgela) OR (Sg Gen &msyn-numphrase-sgela) OR (v2 Sg Acc &msyn-numphrase-sgela) TARGET (Num &msyn-numphrase-sgela) IF (*1 (N Pl Ela) + &msyn-numphrase-sgela OR (Sg Ela) BARRIER NOT-Attr - PrfPrc LINK NOT 0 (N Coll Nom) OR ("tuvsán" Num Pl Nom)) ;
 	## {Låge} åhtsåmusás li gietjav åhtsåmusá árbbedábálasj juojggusav almodittjat.
